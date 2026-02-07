@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14 февраля 💌</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    /* Используем dvh для идеального отображения на iPhone */
+    height: 100dvh; 
+    width: 100vw;
+    overflow: hidden; /* Важно, чтобы сердечки не растягивали экран */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9eb5);
+    -webkit-font-smoothing: antialiased; /* Улучшаем шрифты на iOS */
+}
+
+.card {
+    position: relative;
+    background: white;
+    padding: 30px; /* Немного уменьшил для маленьких экранов */
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    width: 85%; /* Чтобы на узких телефонах были отступы по бокам */
+    max-width: 400px;
+    z-index: 10;
+    animation: fadeIn 1.2s ease-out;
+}
+
+/* Чтобы сердечки не перекрывали кнопку (делаем их фоном) */
+.heart {
+    position: absolute;
+    top: -20px;
+    pointer-events: none; /* Чтобы нельзя было случайно нажать на сердечко вместо кнопки */
+    z-index: 1;
+    animation: fall linear infinite;
+}
+
+button {
+    -webkit-appearance: none; /* Убирает стандартные стили кнопок iOS */
+    margin-top: 20px;
+    padding: 16px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4e8a;
+    color: white;
+    font-size: 18px; /* Чуть крупнее для удобства нажатия пальцем */
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 78, 138, 0.4);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Приглашение 💌</h1>
+    <div class="name">ШЫРАЙЛЫМ</div>
+    <p>
+        Я хочу провести этот особенный вечер с тобой.<br><br>
+        Ты пойдёшь со мной на свидание 14 февраля?
+    </p>
+
+    <div class="countdown" id="countdown"></div>
+
+    <button onclick="openWhatsApp()">Ответить в WhatsApp 💖</button>
+</div>
+
+<script>
+// ===== Обратный отсчёт =====
+function updateCountdown() {
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    let target = new Date(currentYear, 1, 14, 0, 0, 0); // 14 февраля
+
+    if (now > target) {
+        target = new Date(currentYear + 1, 1, 14, 0, 0, 0);
+    }
+
+    const diff = target - now;
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+        `До 14 февраля осталось:<br>${days}д ${hours}ч ${minutes}м ${seconds}с`;
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// ===== Падающие сердечки =====
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+
+// ===== WhatsApp =====
+function openWhatsApp() {
+    const phone = "+77777341172";
+    const message = encodeURIComponent("Я согласна ❤️ 14 февраля — наш день 😌");
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+}
+</script>
+
+</body>
+</html>
